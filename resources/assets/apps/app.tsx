@@ -2,9 +2,9 @@
  * WPKirk ReactJS Boilerplate — demo admin app built with ONLY WordPress libraries.
  *
  * No Mantine, no third-party React UI kit. Everything here comes from the core
- * @wordpress/* packages that WordPress already ships: @wordpress/element for
- * React itself, @wordpress/components for the UI, @wordpress/i18n for translations,
- * @wordpress/hooks for action/filter-style extensibility.
+ * `@wordpress/*` packages that WordPress already ships: `@wordpress/element` for
+ * React itself, `@wordpress/components` for the UI, `@wordpress/i18n` for translations,
+ * `@wordpress/hooks` for action/filter-style extensibility.
  */
 
 import {
@@ -48,7 +48,11 @@ const App = () => {
           <Flex align="center" gap={3}>
             <FlexItem>
               <p style={{ fontSize: 18, margin: 0 }}>
-                {sprintf(__('Current value: %d', 'wp-kirk'), count)}
+                {sprintf(
+                  /* translators: %d: the counter's current value. */
+                  __('Current value: %d', 'wp-kirk'),
+                  count
+                )}
               </p>
             </FlexItem>
             <FlexItem>
@@ -78,7 +82,14 @@ const App = () => {
             __nextHasNoMarginBottom
             __next40pxDefaultSize
           />
-          {name && <p style={{ marginTop: 12 }}>{sprintf(__('Hello, %s!', 'wp-kirk'), name)}</p>}
+          {name && (
+            <p style={{ marginTop: 12 }}>
+              {
+                /* translators: %s: the name typed in the field above. */
+                sprintf(__('Hello, %s!', 'wp-kirk'), name)
+              }
+            </p>
+          )}
         </CardBody>
       </Card>
     </Flex>
